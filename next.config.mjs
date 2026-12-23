@@ -24,6 +24,7 @@ const nextConfig = {
   async rewrites() {
     return [
       { source: "/kumo", destination: "/kumo/index.html" },
+      { source: "/vivihubhomepage", destination: "/vivihubhomepage/index.html" },
       // BEGIN GENERATED PROSPECT DEMOS
       { source: "/dta-tumbling/demo", destination: "/dta-tumbling/demo.html" },
       { source: "/dta-tumbling", destination: "/dta-tumbling/index.html" },
@@ -76,6 +77,8 @@ const nextConfig = {
       { source: "/studio/:path*", headers: noStoreHeaders },
       { source: "/api/cms/:path*", headers: noStoreHeaders },
       { source: "/kumo/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
+      { source: "/vivihubhomepage/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
+      { source: "/vivihubhomepage", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
       { source: "/api/kumo/:path*", headers: noStoreHeaders },
     ];
   },
