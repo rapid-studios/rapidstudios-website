@@ -18,35 +18,12 @@ const noStoreHeaders = [
   { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
 ];
 
-// ViviHub's own site shares this project. On its domain only the ViviHub pages exist.
-const onVivihub = [{ type: "host", value: "(?:www\\.)?myvivihub\\.com" }];
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   pageExtensions: ["ts", "tsx", "md", "mdx"],
-  async redirects() {
-    return [
-      { source: "/vivihubhomepage", has: onVivihub, destination: "/", permanent: false },
-      { source: "/vivihubhomepage/privacy", has: onVivihub, destination: "/privacy", permanent: false },
-      {
-        source: "/:path((?!vivihubhomepage/|privacy$|api/vivihub-demo$|robots\\.txt$|sitemap\\.xml$|\\.well-known/).+)",
-        has: onVivihub,
-        destination: "/",
-        permanent: false
-      }
-    ];
-  },
   async rewrites() {
-    const beforeFiles = [
-      { source: "/", has: onVivihub, destination: "/vivihubhomepage/index.html" },
-      { source: "/privacy", has: onVivihub, destination: "/vivihubhomepage/privacy.html" },
-      { source: "/robots.txt", has: onVivihub, destination: "/vivihubhomepage/robots.txt" },
-      { source: "/sitemap.xml", has: onVivihub, destination: "/vivihubhomepage/sitemap.xml" }
-    ];
-    const afterFiles = [
+    return [
       { source: "/kumo", destination: "/kumo/index.html" },
-      { source: "/vivihubhomepage", destination: "/vivihubhomepage/index.html" },
-      { source: "/vivihubhomepage/privacy", destination: "/vivihubhomepage/privacy.html" },
       // BEGIN GENERATED PROSPECT DEMOS
       { source: "/dta-tumbling/demo", destination: "/dta-tumbling/demo.html" },
       { source: "/dta-tumbling", destination: "/dta-tumbling/index.html" },
@@ -70,13 +47,10 @@ const nextConfig = {
       { source: "/ranches-fitness", destination: "/ranches-fitness/index.html" },
       // END GENERATED PROSPECT DEMOS
     ];
-    return { beforeFiles, afterFiles };
   },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
-      // Never force HTTPS on ViviHub's other subdomains: we don't run them.
-      { source: "/:path*", has: onVivihub, headers: [{ key: "Strict-Transport-Security", value: "max-age=63072000" }] },
       // BEGIN GENERATED PROSPECT HEADERS
       { source: "/dta-tumbling/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
       { source: "/united-dance-center/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
@@ -102,8 +76,6 @@ const nextConfig = {
       { source: "/studio/:path*", headers: noStoreHeaders },
       { source: "/api/cms/:path*", headers: noStoreHeaders },
       { source: "/kumo/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
-      { source: "/vivihubhomepage/:path*", missing: onVivihub, headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
-      { source: "/vivihubhomepage", missing: onVivihub, headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
       { source: "/api/kumo/:path*", headers: noStoreHeaders },
     ];
   },

@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "test:seo": "node --no-warnings --loader ./scripts/cms/tests/typescript-resolver.mjs --test scripts/seo/json-ld.test.mjs",
     "check:seo": "node scripts/seo/check-rendered.mjs",
-    "test:contact": "node --no-warnings --loader ./scripts/contact/test-loader.mjs --test scripts/contact/contact.test.mjs scripts/contact/vivihub-demo.test.mjs",
+    "test:contact": "node --no-warnings --loader ./scripts/contact/test-loader.mjs --test scripts/contact/contact.test.mjs",
     "lint:kumo": "eslint lib/kumo-demo app/api/kumo scripts/kumo",
     "test:kumo": "node --test scripts/kumo/*.test.mjs && node scripts/kumo/check-static.mjs",
     "test:cms:security": "node --test scripts/cms/security-hardening.test.mjs",
@@ -21,7 +21,7 @@
   "dependencies": {
     "@mdx-js/loader": "3.1.1",
     "@mdx-js/react": "3.1.1",
-    "@next/mdx": "16.3.4",
+    "@next/mdx": "16.5.3",
     "@radix-ui/react-slot": "1.2.4",
     "@react-email/components": "^1.0.8",
     "@vercel/analytics": "^1.6.1",
@@ -31,12 +31,12 @@
     "framer-motion": "12.35.0",
     "lucide-react": "0.577.0",
     "mongodb": "^6.12.0",
-    "next": "16.3.4",
+    "next": "16.5.3",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "resend": "^6.9.3",
     "tailwind-merge": "3.5.0",
-    "undici": "6.27.0"
+    "undici": "6.29.2"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.2.1",
@@ -45,12 +45,12 @@
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
     "eslint": "9.39.3",
-    "eslint-config-next": "16.3.4",
-    "postcss": "8.5.10",
+    "eslint-config-next": "16.5.3",
+    "postcss": "8.5.35",
     "tailwindcss": "4.2.1",
     "typescript": "5.9.3"
   },
   "overrides": {
-    "postcss": "8.5.10"
+    "postcss": "8.5.35"
   }
 }
