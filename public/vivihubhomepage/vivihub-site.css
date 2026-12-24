@@ -173,11 +173,6 @@ a.nav.is-here{color:#fff}
 @keyframes arrow-x{45%{transform:translateX(26px);opacity:0}46%{transform:translateX(-26px);opacity:0}100%{transform:none;opacity:1}}
 @keyframes arrow-y{45%{transform:translateY(-26px);opacity:0}46%{transform:translateY(26px);opacity:0}100%{transform:none;opacity:1}}
 
-/* depth: layers moved by the pointer spring in the page script */
-.tilt{position:relative;transform-style:preserve-3d;will-change:auto}
-.tilt.is-hot{will-change:transform}
-.tilt .vt-frame::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity 260ms ease;background:radial-gradient(46% 60% at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.20),rgba(255,255,255,0) 70%)}
-.tilt.is-hot .vt-frame::after{opacity:1}
 
 /* the badge */
 .badge{aspect-ratio:1125/720;background:#FFF;border:1.1cqw solid #111;border-radius:4cqw;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#111;font-family:Roboto,Arial,sans-serif;padding:3cqw}

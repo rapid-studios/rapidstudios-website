@@ -73,8 +73,8 @@ html.vh-intro-on :is(.fx-w,.fx-rise,.vt-screen,.fx-print,.fx-chip,.fx-star){anim
 </div>
 </div>
 
-<div class="fx-rise tilt-stage" data-tilt-stage style="position: relative; padding: 0 0 122px; animation-delay: 300ms">
-<div class="tilt" data-tilt="5" data-depth="0">
+<div class="fx-rise" style="position: relative; padding: 0 0 122px; animation-delay: 300ms">
+<div style="position: relative">
 <div class="glass" style="padding: 8px 16px 16px">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 10px; font-size: 13.5px; font-weight: 650; color: #DDE6EB">
 <span>Front desk · Aspen Ridge Care Center</span>
@@ -83,7 +83,7 @@ html.vh-intro-on :is(.fx-w,.fx-rise,.vt-screen,.fx-print,.fx-chip,.fx-star){anim
 <dc-import name="Tablet" screen="home" hint-size="100%,350px"></dc-import>
 </div>
 </div>
-<div class="tilt" data-tilt="0" data-depth="16" style="position: absolute; left: -22px; bottom: 0; width: 44%">
+<div style="position: absolute; left: -22px; bottom: 0; width: 44%">
 <div style="container-type: inline-size; transform: rotate(-5deg)">
 <div class="badge fx-print" style="box-shadow: 0 24px 50px -12px rgba(0,0,0,.7)">
 <span style="font-size: 12.5cqw; font-weight: 700; line-height: 1.05">Margaret Ellis</span>
@@ -94,7 +94,7 @@ html.vh-intro-on :is(.fx-w,.fx-rise,.vt-screen,.fx-print,.fx-chip,.fx-star){anim
 </div>
 </div>
 </div>
-<div class="tilt" data-tilt="0" data-depth="30" style="position: absolute; right: -14px; bottom: 84px">
+<div style="position: absolute; right: -14px; bottom: 84px">
 <div class="glass fx-chip" style="padding: 6px 18px 8px; display: flex; flex-direction: column; gap: 3px; border-radius: 16px">
 <span style="display: flex; gap: 3px">
 <sc-for list="{{stars}}" as="s" hint-placeholder-count="5">
@@ -111,10 +111,10 @@ html.vh-intro-on :is(.fx-w,.fx-rise,.vt-screen,.fx-print,.fx-chip,.fx-star){anim
 <h2 class="reveal" style="margin: 0; font-family: Sora, system-ui, sans-serif; font-weight: 700; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.06; letter-spacing: -.04em; color: #F1F6F9; max-width: 680px">Watch a visit from start to finish</h2>
 <div class="glass reveal film-wrap" style="padding: 12px">
 <div class="{{stageCls}}">
-<video ref="{{setVid}}" src="/vivihubhomepage/vivihub-explainer.mp4" poster="/vivihubhomepage/poster.jpg" width="1920" height="1080" preload="metadata" playsinline aria-label="One-minute drawn film. A visitor arrives with flowers, signs in on the ViviHub tablet, gets a printed name badge, visits a loved one and signs out. Then staff see the visitor list, a report arrives by email, and the visitor can leave a Google review."></video>
+<video ref="{{setVid}}" src="/vivihubhomepage/vivihub-explainer.mp4" poster="/vivihubhomepage/poster.jpg" width="1920" height="1080" preload="metadata" playsinline aria-label="Drawn film, 25 seconds. A visitor arrives with flowers, signs in on the ViviHub tablet, gets a printed name badge, visits a loved one and signs out. Then staff see the visitor list, a report arrives by email, and the visitor can leave a Google review."></video>
 <sc-if value="{{tourIdle}}" hint-placeholder-val="{{ true }}">
 <div class="tour-go"><button type="button" class="btn" onClick="{{tourPlay}}" aria-label="Play the video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"></path></svg></button></div>
-<span class="film-len" aria-hidden="true">1 min</span>
+<span class="film-len" aria-hidden="true">25 sec</span>
 </sc-if>
 </div>
 </div>
@@ -135,7 +135,7 @@ html.vh-intro-on :is(.fx-w,.fx-rise,.vt-screen,.fx-print,.fx-chip,.fx-star){anim
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(500px, 100%), 1fr)); gap: 60px 48px">
 <sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
 <article class="reveal" style="display: flex; flex-direction: column; gap: 22px">
-<div class="tilt" data-tilt="4"><dc-import name="Tablet" screen="{{s.screen}}" hint-size="100%,340px"></dc-import></div>
+<div style="position: relative"><dc-import name="Tablet" screen="{{s.screen}}" hint-size="100%,340px"></dc-import></div>
 <div style="display: flex; gap: 16px; align-items: flex-start">
 <span style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(165deg, #24485E 0%, #0A1F2C 72%); box-shadow: 0 0 0 1.5px #A3E0F7, inset 0 1px 1px rgba(255,255,255,.14); color: #F1F6F9; font-family: Sora, system-ui, sans-serif; font-weight: 700; display: flex; align-items: center; justify-content: center">{{s.n}}</span>
 <div style="display: flex; flex-direction: column; gap: 6px">
@@ -196,7 +196,7 @@ html.vh-intro-on :is(.fx-w,.fx-rise,.vt-screen,.fx-print,.fx-chip,.fx-star){anim
 <a class="btn k" href="#demo" style="align-self: flex-start; margin-top: 8px">Request a demo<span class="hl-knob"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12.5 5.5 19 12l-6.5 6.5"></path></svg></span></a>
 </div>
 <div class="reveal">
-<div class="tilt" data-tilt="4"><dc-import name="Tablet" screen="review" hint-size="100%,370px"></dc-import></div>
+<div style="position: relative"><dc-import name="Tablet" screen="review" hint-size="100%,370px"></dc-import></div>
 </div>
 </div>
 </section>
@@ -405,11 +405,11 @@ this.cv = {};
 this._today = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 this._tour = [
 { at: 0, label: 'Walks in' },
-{ at: 7.9, label: 'Signs in' },
-{ at: 21.4, label: 'Gets a badge' },
-{ at: 28.9, label: 'Visits' },
-{ at: 37.4, label: 'Signs out' },
-{ at: 45.4, label: 'What staff see' }
+{ at: 3.3, label: 'Signs in' },
+{ at: 6.5, label: 'Gets a badge' },
+{ at: 10.2, label: 'Visits' },
+{ at: 14.0, label: 'Signs out' },
+{ at: 16.6, label: 'What staff see' }
 ];
 const ptr = (k) => (e) => { const g = self._g && self._g[k]; if (!g) return; const r = e.currentTarget.getBoundingClientRect(); g.ptr = [(e.clientX - r.left - r.width / 2) / r.height, (r.height / 2 - (e.clientY - r.top)) / r.height]; g.ptrT = 1; };
 const leave = (k) => () => { const g = self._g && self._g[k]; if (g) g.ptrT = 0; };
@@ -431,7 +431,7 @@ lg: (e) => { const t = e.currentTarget, r = t.getBoundingClientRect(); t.style.s
 componentDidMount() {
 this._intro();
 if (this.props.liveGround ?? true) this._ground();
-this._depth(); this._spy(); this._seen();
+this._spy(); this._seen();
 }
 componentWillUnmount() {
 cancelAnimationFrame(this._raf); cancelAnimationFrame(this._draf); if (this._off) this._off.forEach((f) => f()); if (this._io) this._io.disconnect(); if (this._ro) this._ro.disconnect();
@@ -463,7 +463,7 @@ _film(v) {
 v._wired = true; let raf = 0;
 const tick = () => {
 raf = 0; const T = this._tour, now = v.currentTime; let k = 0; while (k < T.length - 1 && now >= T[k + 1].at) k++;
-const end = k < T.length - 1 ? T[k + 1].at : (v.duration || 63.5);
+const end = k < T.length - 1 ? T[k + 1].at : (v.duration || 25);
 if (this.tourEl) this.tourEl.style.setProperty('--p', Math.max(0, Math.min(1, (now - T[k].at) / (end - T[k].at))).toFixed(4));
 if (k !== this.state.t) this.setState({ t: k });
 if (!v.paused && !v.ended) raf = requestAnimationFrame(tick);
@@ -513,33 +513,6 @@ if (e.target === this.tourEl && !e.isIntersecting && this.vid && !this.vid.pause
 }), { threshold: [0, .6] });
 if (this.printerEl) io.observe(this.printerEl); if (this.tourEl) io.observe(this.tourEl);
 (this._off = this._off || []).push(() => io.disconnect());
-}
-_depth() {
-const mq = window.matchMedia('(hover: hover) and (pointer: fine)'), self = this;
-if (!mq.matches) return;
-const items = [], off = (this._off = this._off || []);
-const add = (host, els) => {
-const g = els.map((el) => ({ el, tilt: +el.dataset.tilt || 0, depth: +el.dataset.depth || 0, x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, live: false })); items.push(...g);
-const move = (e) => { if (self._calm() || e.pointerType === 'touch') return; const r = host.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width - .5, ny = (e.clientY - r.top) / r.height - .5; g.forEach((o) => { o.tx = Math.max(-.6, Math.min(.6, nx)); o.ty = Math.max(-.6, Math.min(.6, ny)); o.live = true; o.el.classList.add('is-hot'); o.el.style.setProperty('--gx', ((nx + .5) * 100).toFixed(1) + '%'); o.el.style.setProperty('--gy', ((ny + .5) * 100).toFixed(1) + '%'); }); run(); };
-const out = () => { g.forEach((o) => { o.tx = 0; o.ty = 0; o.live = true; o.el.classList.remove('is-hot'); }); run(); };
-host.addEventListener('pointermove', move); host.addEventListener('pointerleave', out);
-off.push(() => { host.removeEventListener('pointermove', move); host.removeEventListener('pointerleave', out); });
-};
-let last = 0;
-const step = (now) => {
-const dt = Math.min(.032, (now - last) / 1000 || .016); last = now; let busy = false;
-items.forEach((o) => {
-if (!o.live) return;
-for (let k = 0; k < 2; k++) { const h = dt / 2; o.vx += ((o.tx - o.x) * 130 - o.vx * 19) * h; o.vy += ((o.ty - o.y) * 130 - o.vy * 19) * h; o.x += o.vx * h; o.y += o.vy * h; }
-if (Math.abs(o.tx - o.x) + Math.abs(o.ty - o.y) + Math.abs(o.vx) + Math.abs(o.vy) < .0015) { o.x = o.tx; o.y = o.ty; o.vx = o.vy = 0; o.live = false; } else busy = true;
-o.el.style.transform = !o.x && !o.y ? '' : (o.tilt ? 'perspective(1100px) rotateX(' + (-o.y * o.tilt * 2).toFixed(3) + 'deg) rotateY(' + (o.x * o.tilt * 2).toFixed(3) + 'deg)' : 'translate3d(' + (o.x * o.depth).toFixed(2) + 'px,' + (o.y * o.depth).toFixed(2) + 'px,0)');
-});
-self._draf = busy ? requestAnimationFrame(step) : 0;
-};
-const run = () => { if (!self._draf) { last = performance.now(); self._draf = requestAnimationFrame(step); } };
-const root = this.tourEl ? this.tourEl.getRootNode() : document;
-const wire = () => { const stage = root.querySelector('[data-tilt-stage]'); root.querySelectorAll('[data-tilt]').forEach((el) => { if (el._wired) return; el._wired = true; if (!stage || !stage.contains(el)) add(el, [el]); }); if (stage && !stage._wired) { stage._wired = true; add(stage, [...stage.querySelectorAll('[data-tilt]')]); } };
-wire(); const id = setTimeout(wire, 1200); off.push(() => clearTimeout(id));
 }
 _ground() {
 const self = this, EPOCH = 1767225600000;
