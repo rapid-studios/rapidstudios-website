@@ -111,10 +111,10 @@ html.vh-intro-on :is(.fx-w,.fx-rise,.vt-screen,.fx-print,.fx-chip,.fx-star){anim
 <h2 class="reveal" style="margin: 0; font-family: Sora, system-ui, sans-serif; font-weight: 700; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.06; letter-spacing: -.04em; color: #F1F6F9; max-width: 680px">Watch a visit from start to finish</h2>
 <div class="glass reveal film-wrap" style="padding: 12px">
 <div class="{{stageCls}}">
-<video ref="{{setVid}}" src="/vivihubhomepage/vivihub-explainer.mp4" poster="/vivihubhomepage/poster.jpg" width="1920" height="1080" preload="metadata" playsinline aria-label="Drawn film, 25 seconds. A visitor arrives with flowers, signs in on the ViviHub tablet, gets a printed name badge, visits a loved one and signs out. Then staff see the visitor list, a report arrives by email, and the visitor can leave a Google review."></video>
+<video ref="{{setVid}}" src="/vivihubhomepage/vivihub-explainer.mp4" poster="/vivihubhomepage/poster.jpg" width="1920" height="1080" preload="metadata" playsinline aria-label="Drawn film, 35 seconds. A visitor arrives with flowers, signs in on the ViviHub tablet, gets a printed name badge, visits a loved one and signs out. Then staff see the visitor list, a report arrives by email, and the visitor can leave a Google review."></video>
 <sc-if value="{{tourIdle}}" hint-placeholder-val="{{ true }}">
 <div class="tour-go"><button type="button" class="btn" onClick="{{tourPlay}}" aria-label="Play the video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"></path></svg></button></div>
-<span class="film-len" aria-hidden="true">25 sec</span>
+<span class="film-len" aria-hidden="true">35 sec</span>
 </sc-if>
 </div>
 </div>
@@ -405,11 +405,11 @@ this.cv = {};
 this._today = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 this._tour = [
 { at: 0, label: 'Walks in' },
-{ at: 3.3, label: 'Signs in' },
-{ at: 6.5, label: 'Gets a badge' },
-{ at: 10.2, label: 'Visits' },
-{ at: 14.0, label: 'Signs out' },
-{ at: 16.6, label: 'What staff see' }
+{ at: 4.9, label: 'Signs in' },
+{ at: 9.3, label: 'Gets a badge' },
+{ at: 14.3, label: 'Visits' },
+{ at: 19.9, label: 'Signs out' },
+{ at: 23.9, label: 'What staff see' }
 ];
 const ptr = (k) => (e) => { const g = self._g && self._g[k]; if (!g) return; const r = e.currentTarget.getBoundingClientRect(); g.ptr = [(e.clientX - r.left - r.width / 2) / r.height, (r.height / 2 - (e.clientY - r.top)) / r.height]; g.ptrT = 1; };
 const leave = (k) => () => { const g = self._g && self._g[k]; if (g) g.ptrT = 0; };
@@ -463,7 +463,7 @@ _film(v) {
 v._wired = true; let raf = 0;
 const tick = () => {
 raf = 0; const T = this._tour, now = v.currentTime; let k = 0; while (k < T.length - 1 && now >= T[k + 1].at) k++;
-const end = k < T.length - 1 ? T[k + 1].at : (v.duration || 25);
+const end = k < T.length - 1 ? T[k + 1].at : (v.duration || 35);
 if (this.tourEl) this.tourEl.style.setProperty('--p', Math.max(0, Math.min(1, (now - T[k].at) / (end - T[k].at))).toFixed(4));
 if (k !== this.state.t) this.setState({ t: k });
 if (!v.paused && !v.ended) raf = requestAnimationFrame(tick);
